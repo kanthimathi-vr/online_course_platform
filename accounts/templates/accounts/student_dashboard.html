@@ -1,0 +1,18 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<h2>Student Dashboard</h2>
+
+<p>Welcome, {{ profile.user.username }}!</p>
+
+<h3>Your Course Progress</h3>
+{% if progresses %}
+    <ul>
+        {% for p in progresses %}
+            <li>{{ p.course.title }} — Lessons Completed: {{ p.completed_lessons }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No progress yet.</p>
+{% endif %}
+{% endblock %}
